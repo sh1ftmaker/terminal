@@ -138,10 +138,9 @@ function Key({ label, title, className, onPress, repeat, onClick, pressed, mod, 
   );
 }
 
-export default function KeyBar({ mods, onKey, onModifier, onAction, composeOpen, typing }: KeyBarProps) {
+export default function KeyBar({ onKey, onAction, composeOpen, typing }: KeyBarProps) {
   const { haptics } = useSettings();
   const icon = { size: 17, strokeWidth: 2 } as const;
-  const modState = (name: ModName) => (mods[name] === 'off' ? undefined : mods[name]);
 
   const key = (id: KeyId, label: ReactNode, title: string, className?: string) => (
     <Key key={id} label={label} title={title} className={className} haptics={haptics} repeat={REPEATS.has(id)} onPress={() => onKey(id)} />
@@ -152,13 +151,11 @@ export default function KeyBar({ mods, onKey, onModifier, onAction, composeOpen,
       <div className="keybar-row no-scrollbar">
         {key('esc', 'esc', 'Escape')}
         {key('tab', 'tab', 'Tab')}
-        <Key label="ctrl" title="Control (tap: next key, double-tap: lock)" haptics={haptics} mod={modState('ctrl')} pressed={mods.ctrl !== 'off'} onPress={() => onModifier('ctrl')} />
-        <Key label="alt" title="Alt (tap: next key, double-tap: lock)" haptics={haptics} mod={modState('alt')} pressed={mods.alt !== 'off'} onPress={() => onModifier('alt')} />
         {key('interrupt', '^C', 'Interrupt (Ctrl+C)', 'key-danger')}
         <Key label={<ClipboardPaste {...icon} />} title="Paste" className="key-quiet" haptics={haptics} onClick={() => onAction('paste')} />
-        {key('left', <ArrowLeft {...icon} />, 'Left')}
-        {key('down', <ArrowDown {...icon} />, 'Down')}
         {key('up', <ArrowUp {...icon} />, 'Up')}
+        {key('down', <ArrowDown {...icon} />, 'Down')}
+        {key('left', <ArrowLeft {...icon} />, 'Left')}
         {key('right', <ArrowRight {...icon} />, 'Right')}
         {key('enter', <CornerDownLeft {...icon} />, 'Enter')}
         {key('backtab', <span className="inline-flex items-center"><ArrowBigUp size={13} strokeWidth={2} /><ArrowRightToLine size={14} strokeWidth={2} /></span>, 'Shift+Tab')}
